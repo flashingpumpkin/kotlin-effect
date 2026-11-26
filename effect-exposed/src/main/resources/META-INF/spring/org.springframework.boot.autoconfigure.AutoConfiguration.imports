@@ -1,0 +1,4 @@
+io.effectivelabs.effect.exposed.ExposedDatabaseAutoConfiguration
+io.effectivelabs.effect.exposed.ExposedEffectsAutoConfiguration
+io.effectivelabs.effect.exposed.ExposedQueueTableAutoConfiguration
+io.effectivelabs.effect.exposed.ExposedQueueStoreAutoConfiguration

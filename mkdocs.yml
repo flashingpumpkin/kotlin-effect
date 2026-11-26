@@ -1,0 +1,68 @@
+site_name: kotlin-effect
+site_description: Typed, composable effects for Kotlin on the JVM. Nothing suspends.
+site_url: https://flashingpumpkin.github.io/kotlin-effect/
+repo_url: https://github.com/flashingpumpkin/kotlin-effect
+repo_name: flashingpumpkin/kotlin-effect
+docs_dir: docs
+strict: true
+exclude_docs: |
+  hooks/
+  requirements.txt
+hooks:
+  - docs/hooks/snippets.py
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+nav:
+  - Overview: index.md
+  - Guide:
+      - Creating effects: guide/effects.md
+      - Running effects: guide/running.md
+      - Direct style: guide/direct-style.md
+      - Pipelines: guide/pipelines.md
+      - Errors: guide/errors.md
+      - Pure code: guide/pure-code.md
+      - Concurrency: guide/concurrency.md
+      - Fibers and interruption: guide/fibers.md
+      - Time and schedules: guide/time.md
+      - Resources and sagas: guide/resources.md
+      - State: guide/state.md
+      - Coordination: guide/coordination.md
+      - Caching: guide/caching.md
+      - Resilience: guide/resilience.md
+      - Durable queues: guide/durable-queues.md
+      - Observability: guide/observability.md
+      - Testing: guide/testing.md
+  - Integrations:
+      - Spring Boot: integrations/spring.md
+      - Exposed: integrations/exposed.md
+      - Valkey and Redis: integrations/redis.md
+  - API reference: https://flashingpumpkin.github.io/kotlin-effect/api/

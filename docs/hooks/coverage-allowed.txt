@@ -1,0 +1,1 @@
+invoke  # the one method of Restore, always written as restore(effect)
