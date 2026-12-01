@@ -342,3 +342,7 @@ In a Spring Boot application the module configures itself. It takes the `Databas
 | `effect-exposed` | Exposed queries and transactions as effects, a `QueueStore` on a SQL table, and optional Spring Boot auto-configuration. |
 | `effect-jedis` | A `CacheStore` and a `QueueStore` on Valkey or Redis, through Jedis. |
 | `examples` | Eight worked examples, each with a test suite: a checkout over Spring MVC and Exposed, shipment planning, account health scoring, card authorisation, bank balances, bank transaction sync, a multi-currency ledger and a customer import. Listed in [examples/README.md](examples/README.md). Not published. |
+
+## Licence
+
+Copyright 2026 Alen Mujezinovic. Released under the Apache License 2.0. The full text is in [LICENSE](LICENSE).
