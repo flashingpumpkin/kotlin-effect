@@ -92,11 +92,28 @@ subprojects {
                     name.set(project.name)
                     description.set("Typed, composable effects for Kotlin on the JVM. Nothing suspends.")
                     url.set("https://flashingpumpkin.github.io/kotlin-effect/")
+                    licenses {
+                        license {
+                            name.set("Apache-2.0")
+                            url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                            distribution.set("repo")
+                        }
+                    }
                     scm {
                         url.set("https://github.com/flashingpumpkin/kotlin-effect")
                         connection.set("scm:git:https://github.com/flashingpumpkin/kotlin-effect.git")
                     }
                 }
+            }
+        }
+    }
+}
+
+subprojects {
+    plugins.withId("maven-publish") {
+        tasks.withType<Jar>().configureEach {
+            from(rootProject.files("LICENSE", "NOTICE")) {
+                into("META-INF")
             }
         }
     }
