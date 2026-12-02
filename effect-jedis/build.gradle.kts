@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.dokka)
     `java-library`
     `java-test-fixtures`
-    `maven-publish`
+    alias(libs.plugins.maven.publish)
 }
 
 kotlin {
@@ -18,18 +18,11 @@ dependencies {
     testImplementation(project(":effect-test"))
 }
 
-java {
-    withSourcesJar()
-}
-
-val javaComponent = components["java"] as AdhocComponentWithVariants
-javaComponent.withVariantsFromConfiguration(configurations["testFixturesApiElements"]) { skip() }
-javaComponent.withVariantsFromConfiguration(configurations["testFixturesRuntimeElements"]) { skip() }
-
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            from(components["java"])
-        }
+// The test fixtures serve this module's own tests and are not published. The publishing plugin adds the
+// sources variant after this script runs, hence afterEvaluate.
+afterEvaluate {
+    val javaComponent = components["java"] as AdhocComponentWithVariants
+    listOf("testFixturesApiElements", "testFixturesRuntimeElements", "testFixturesSourcesElements").forEach {
+        javaComponent.withVariantsFromConfiguration(configurations[it]) { skip() }
     }
 }

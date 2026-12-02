@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.spring) apply false
     alias(libs.plugins.spring.boot) apply false
     alias(libs.plugins.dokka)
+    alias(libs.plugins.maven.publish) apply false
 }
 
 dependencies {
@@ -99,12 +100,27 @@ subprojects {
                             distribution.set("repo")
                         }
                     }
+                    developers {
+                        developer {
+                            id.set("flashingpumpkin")
+                            name.set("Alen Mujezinovic")
+                            url.set("https://github.com/flashingpumpkin")
+                        }
+                    }
                     scm {
                         url.set("https://github.com/flashingpumpkin/kotlin-effect")
                         connection.set("scm:git:https://github.com/flashingpumpkin/kotlin-effect.git")
+                        developerConnection.set("scm:git:ssh://git@github.com/flashingpumpkin/kotlin-effect.git")
                     }
                 }
             }
+        }
+    }
+
+    plugins.withId("com.vanniktech.maven.publish") {
+        extensions.configure<com.vanniktech.maven.publish.MavenPublishBaseExtension> {
+            publishToMavenCentral()
+            signAllPublications()
         }
     }
 }

@@ -6,6 +6,7 @@ spring-boot = "4.2.0"
 exposed = "1.6.1"
 dokka = "2.3.0"
 jedis = "8.1.0"
+maven-publish = "0.37.0"
 
 [libraries]
 result4k = { module = "dev.forkhandles:result4k", version.ref = "result4k" }
@@ -37,3 +38,4 @@ kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
 spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
