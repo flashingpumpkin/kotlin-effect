@@ -6,7 +6,7 @@ spring-boot = "4.2.0"
 exposed = "1.6.1"
 dokka = "2.3.0"
 jedis = "8.1.0"
-maven-publish = "0.35.0"
+maven-publish = "0.37.0"
 
 [libraries]
 result4k = { module = "dev.forkhandles:result4k", version.ref = "result4k" }
