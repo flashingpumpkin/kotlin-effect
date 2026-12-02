@@ -28,27 +28,20 @@ Every example on this site is taken from a test that compiles and passes with th
 
 ## Getting it
 
-The modules are published to GitHub Packages under the group `io.effectivelabs`. Consumers need JDK 21 and Kotlin 2.4 or later, because the API uses context parameters.
+The modules are published to Maven Central under the group `io.effectivelabs`. Consumers need JDK 21 and Kotlin 2.4 or later, because the API uses context parameters.
 
 ```kotlin
 repositories {
     mavenCentral()
-    maven {
-        url = uri("https://maven.pkg.github.com/flashingpumpkin/kotlin-effect")
-        credentials {
-            username = providers.gradleProperty("gpr.user").orNull
-            password = providers.gradleProperty("gpr.key").orNull
-        }
-    }
 }
 
 dependencies {
-    implementation("io.effectivelabs:effect-core:0.1.0-SNAPSHOT")
-    testImplementation("io.effectivelabs:effect-test:0.1.0-SNAPSHOT")
+    implementation("io.effectivelabs:effect-core:0.1.0")
+    testImplementation("io.effectivelabs:effect-test:0.1.0")
 }
 ```
 
-GitHub Packages asks for credentials even to read a public package. Put a GitHub user name in `gpr.user` and a personal access token with the `read:packages` scope in `gpr.key`, in `~/.gradle/gradle.properties`. The published versions are listed under [Packages](https://github.com/flashingpumpkin?tab=packages&repo_name=kotlin-effect) on GitHub.
+Snapshot versions go to GitHub Packages only. GitHub Packages asks for credentials even to read a public package, so add `maven("https://maven.pkg.github.com/flashingpumpkin/kotlin-effect")` with a GitHub user name and a personal access token with the `read:packages` scope as its credentials. The published versions are listed under [Packages](https://github.com/flashingpumpkin?tab=packages&repo_name=kotlin-effect) on GitHub.
 
 | Module | Purpose |
 | --- | --- |

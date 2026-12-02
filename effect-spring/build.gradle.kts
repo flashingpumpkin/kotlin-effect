@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.dokka)
     `java-library`
-    `maven-publish`
+    alias(libs.plugins.maven.publish)
 }
 
 kotlin {
@@ -30,16 +30,4 @@ dependencies {
     testImplementation(libs.spring.boot.jdbc)
     testRuntimeOnly(libs.logback.classic)
     testRuntimeOnly(libs.h2)
-}
-
-java {
-    withSourcesJar()
-}
-
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            from(components["java"])
-        }
-    }
 }

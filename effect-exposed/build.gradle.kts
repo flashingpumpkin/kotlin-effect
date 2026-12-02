@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.dokka)
     `java-library`
-    `maven-publish`
+    alias(libs.plugins.maven.publish)
     `jvm-test-suite`
 }
 
@@ -47,16 +47,4 @@ testing {
 
 tasks.named("check") {
     dependsOn(testing.suites.named("springTest"))
-}
-
-java {
-    withSourcesJar()
-}
-
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            from(components["java"])
-        }
-    }
 }
